@@ -95,7 +95,7 @@ a[x-apple-data-detectors],.chip a{color:inherit!important;text-decoration:inheri
 </style></head><body><main id="app"></main>
 <script>var API='https://script.google.com/macros/s/AKfycbyd5sCHI6N8jQ80KeWDdz8KoBqZ1W49tgHgNu2rydf_y9pkBTnZ5Ni7TaVryAlosB1jaQ/exec';</script>
 <script>
-(function(){var app=document.getElementById('app');app.innerHTML='<div class="card msg"><h2>Loading your agreement\u2026</h2></div>';
+(function(){var app=document.getElementById('app');app.innerHTML='<div class="busy" id="busy" role="alertdialog" aria-live="polite" aria-label="Loading agreement"><div class="bx"><div class="spin"></div><h3>Loading your agreement\u2026</h3><p>This only takes a moment.</p><div class="pbar"><i id="lbar"></i></div></div></div>';setTimeout(function(){var b=document.getElementById('lbar');if(b)b.style.width='92%'},30);
  var q=location.search.replace(/^\?/,'');
  function fail(){app.innerHTML='<div class="card msg"><h2>Connection problem</h2><p>We could not load the agreement. Please check your connection and reload this page.</p></div>'}
  if(!q){app.innerHTML='<div class="card msg"><h2>Coastal Paradise</h2><p>Please open the signing link from your email.</p></div>';return}
@@ -137,6 +137,10 @@ function parties(){
  var r1=el('tr',null,null,body);el('td',A.owner.name,null,r1);var t1=el('td',null,null,r1);t1.style.fontWeight='400';t1.style.color='var(--ink)';var nm=el('span',S.name,null,t1);nm.id='pname';
  var r2=el('tr',null,null,body);el('td','Property: '+A.owner.address,null,r2);var t2=el('td',null,null,r2);inAd=input(t2,'Permanent address','ad','text','','street-address');
  var r3=el('tr',null,null,body);el('td','Owner email: '+A.owner.email,null,r3);var t3=el('td',null,null,r3);inEm=input(t3,'Email','em','email',A.tenant.email,'email');inPh=input(t3,'Phone','ph','tel',A.tenant.phone,'tel');
+ function fmtPhone(v){var d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);if(d.length>10)return String(v);if(!d)return '';if(d.length<4)return '('+d;if(d.length<7)return '('+d.slice(0,3)+') '+d.slice(3);return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}
+ inPh.value=fmtPhone(inPh.value);inPh.inputMode='tel';
+ inPh.addEventListener('input',function(e){if(e.inputType&&e.inputType.indexOf('delete')===0)return;var end=inPh.selectionStart===inPh.value.length;inPh.value=fmtPhone(inPh.value);if(end)inPh.setSelectionRange(inPh.value.length,inPh.value.length)});
+ inPh.addEventListener('blur',function(){inPh.value=fmtPhone(inPh.value)});
  [[inEm,function(){return /^\S+@\S+\.\S+$/.test(inEm.value.trim())}],[inPh,function(){return inPh.value.replace(/\D/g,'').length>=7}],[inAd,function(){return inAd.value.trim().length>=8}]]
  .forEach(function(p){var inp=p[0],ok=p[1];field(inp,ok,function(){inp.focus()});inp.addEventListener('input',function(){inp.classList.toggle('done',ok());refresh()});inp.classList.toggle('done',ok())});
 }
@@ -170,6 +174,10 @@ ovl.innerHTML='<div class="sheet"><h2>Adopt your signature</h2><small>Confirm yo
 '<div class="err" id="a_err"></div><button class="btn primary" id="adopt" type="button">Adopt and sign</button>'+
 '<button class="btn ghost" id="a_cancel" type="button" style="width:100%;margin-top:6px">Cancel</button></div>';
 $('a_nm').value=S.name;
+function iniOf(n){var w=String(n||'').trim().split(/\s+/).filter(Boolean);return w.length?(w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):'')).toUpperCase():''}
+var iniTouched=false;if(!$('a_in').value)$('a_in').value=iniOf(S.name);
+$('a_in').addEventListener('input',function(){iniTouched=!!$('a_in').value});
+$('a_nm').addEventListener('input',function(){if(!iniTouched)$('a_in').value=iniOf($('a_nm').value)});
 FONTS.forEach(function(f,i){var b=el('div',null,'style'+(i===0?' on':''),$('styles'));var sp=el('span',null,null,b);sp.style.font=f.css.replace('{s}','30');b.onclick=function(){S.font=f;[].forEach.call($('styles').children,function(x){x.classList.remove('on')});b.classList.add('on')};f.span=sp});
 function syncPreview(){var n=$('a_nm').value.trim()||'Your Name';FONTS.forEach(function(f){f.span.textContent=n})}
 $('a_nm').addEventListener('input',syncPreview);syncPreview();
