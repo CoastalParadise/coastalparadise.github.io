@@ -81,7 +81,10 @@ small{color:var(--muted)}
 .meta b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .okcard .foot{margin-top:20px;font-size:13px;color:var(--muted)}
 .pv{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff3cd;color:#7a5200;font-size:12px;font-weight:700;letter-spacing:.04em}
-.pvwrap{text-align:center;margin-top:16px}
+.pvwrap{text-align:center;margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.adminbtn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px rgba(18,40,64,.08)}
+.adminbtn:hover{background:var(--band)}.adminbtn svg{width:18px;height:18px}
+.pvtop{display:flex;justify-content:flex-end;margin:0 0 10px}
 .allset{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 16px;border-radius:999px;background:#e8f5ee;color:#1f7a45;font-size:14px;font-weight:600}
 .allset svg{width:16px;height:16px;flex:none}
 .chip .em{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -106,7 +109,7 @@ function $(id){return document.getElementById(id)}
 function message(title,text,cls){var b=document.querySelector('.bar');if(b)b.remove();app.innerHTML='';var c=el('div',null,'card msg '+(cls||''),app);el('h2',title,null,c);el('p',text,null,c);window.scrollTo(0,0)}
 if(DATA.error){message('Link unavailable',DATA.error);return}
 var A=DATA.agreement;
-if(DATA.preview){var pv=el('div','PREVIEW \u2013 this is how tenants see the agreement with your current template. Nothing will be saved or emailed.',null,app);pv.style.cssText='background:#fff3cd;border:1px solid #d9a400;color:#4a3800;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600'}
+if(DATA.preview){var pt=el('div',null,'pvtop',app);adminButton(pt);var pv=el('div','PREVIEW \u2013 this is how tenants see the agreement with your current template. Nothing will be saved or emailed.',null,app);pv.style.cssText='background:#fff3cd;border:1px solid #d9a400;color:#4a3800;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600'}
 
 // ---------------- state
 var S={name:A.tenant.name,initials:'',mode:'type',font:null,sigPng:null,iniPng:null,adopted:false,started:false};
@@ -238,6 +241,9 @@ function submit(){
  }).catch(function(){hideBusy();go.disabled=false;refresh();alertBox('Connection problem. Please try again.')});
 }
 var MIN_WAIT=5000;
+function adminUrl(){var m=location.search.match(/[?&]preview=([^&]+)/);return m?API+'?admin='+m[1]:''}
+function adminButton(parent){var u=adminUrl();if(!u)return;var a=el('a',null,'adminbtn',parent);a.href=u;a.target='_top';
+ a.insertAdjacentHTML('beforeend','\x3csvg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\x3cpath d="M15 18l-6-6 6-6"/>\x3c/svg>');el('span','Return to admin console',null,a)}
 function showBusy(){
  var o=el('div',null,'busy',document.body);o.id='busy';o.setAttribute('role','alertdialog');o.setAttribute('aria-live','polite');o.setAttribute('aria-label','Generating agreement');
  var b=el('div',null,'bx',o);el('div',null,'spin',b);el('h3','Generating agreement\u2026',null,b);el('p','Please keep this page open.',null,b);
@@ -260,7 +266,7 @@ function showDone(emails,preview){
  el('b','Agreement',null,d1);d1.appendChild(document.createTextNode(A.id));
  el('b','Signed',null,d2);d2.appendChild(document.createTextNode(new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})));
  el('div','The email may take a minute or two to arrive.','foot',c);
- if(preview){var pw=el('div',null,'pvwrap',w);el('div','PREVIEW \u2013 nothing was saved or sent','pv',pw)}
+ if(preview){var pw=el('div',null,'pvwrap',w);el('div','PREVIEW \u2013 nothing was saved or sent','pv',pw);adminButton(pw)}
  window.scrollTo(0,0);
 }
 function alertBox(m){var e=$('subErr');if(!e){e=el('div',null,'err');e.id='subErr';c1Lab.parentNode.insertBefore(e,c1Lab.nextSibling)}e.textContent=m;e.scrollIntoView({behavior:'smooth',block:'center'})}
