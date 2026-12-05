@@ -71,7 +71,7 @@ small{color:var(--muted)}
  load(2);
 })();
 function start(DATA){
-var app=document.getElementById('app');
+var app=document.getElementById('app');app.innerHTML='';
 function el(tag,txt,cls,parent){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e}
 function $(id){return document.getElementById(id)}
 function message(title,text,cls){var b=document.querySelector('.bar');if(b)b.remove();app.innerHTML='';var c=el('div',null,'card msg '+(cls||''),app);el('h2',title,null,c);el('p',text,null,c);window.scrollTo(0,0)}
