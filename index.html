@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Coastal Paradise – Rental Agreement</title><base target="_top">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Coastal Paradise – Rental Agreement</title><base target="_top"><meta name="format-detection" content="telephone=no,email=no,address=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Allura&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,13 @@ small{color:var(--muted)}
 .meta{margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;font-size:13px}
 .meta b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .okcard .foot{margin-top:20px;font-size:13px;color:var(--muted)}
-.pv{display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:999px;background:#fff3cd;color:#7a5200;font-size:12px;font-weight:700;letter-spacing:.04em}
+.pv{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff3cd;color:#7a5200;font-size:12px;font-weight:700;letter-spacing:.04em}
+.pvwrap{text-align:center;margin-top:16px}
+.allset{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:7px 16px;border-radius:999px;background:#e8f5ee;color:#1f7a45;font-size:14px;font-weight:600}
+.allset svg{width:16px;height:16px;flex:none}
+.chip .em{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.done-wrap{flex-direction:column}
+a[x-apple-data-detectors],.chip a{color:inherit!important;text-decoration:inherit!important;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeIn{from{opacity:0}}@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.96)}}@keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.busy,.busy .bx,.okcard,.tick circle,.tick path{animation:none;stroke-dashoffset:0}.spin{animation-duration:2s}}
 </style></head><body><main id="app"></main>
@@ -244,16 +250,17 @@ function afterMin(t0,fn){setTimeout(fn,Math.max(0,MIN_WAIT-(Date.now()-t0)))}
 function showDone(emails,preview){
  hideBusy();var b=document.querySelector('.bar');if(b)b.remove();app.innerHTML='';
  var w=el('div',null,'done-wrap',app),c=el('div',null,'okcard',w);
- if(preview)el('div','PREVIEW \u2013 nothing was saved or sent','pv',c);
+ var as=el('div',null,'allset',c);as.insertAdjacentHTML('beforeend','\x3csvg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">\x3cpath d="M5 12l5 5 9-10"/>\x3c/svg>');el('span','All set! You can close this tab now.',null,as);
  c.insertAdjacentHTML('beforeend','<svg class="tick" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 22-24"/></svg>');
  el('div','Coastal Paradise Rentals LLC','co',c);
  el('h2','Your signed agreement has been generated!',null,c);
  el('p','A copy of the agreement was sent to:','lead',c);
- String(emails||'').split(/\s*,\s*/).filter(Boolean).forEach(function(m){var ch=el('span',null,'chip',c);ch.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>');el('span',m,null,ch)});
+ String(emails||'').split(/\s*,\s*/).filter(Boolean).forEach(function(m){var ch=el('span',null,'chip',c);ch.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>');el('span',m,'em',ch)});
  var mt=el('div',null,'meta',c),d1=el('div',null,null,mt),d2=el('div',null,null,mt);
  el('b','Agreement',null,d1);d1.appendChild(document.createTextNode(A.id));
  el('b','Signed',null,d2);d2.appendChild(document.createTextNode(new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})));
- el('div','The email may take a minute or two to arrive. You can safely close this page.','foot',c);
+ el('div','The email may take a minute or two to arrive.','foot',c);
+ if(preview){var pw=el('div',null,'pvwrap',w);el('div','PREVIEW \u2013 nothing was saved or sent','pv',pw)}
  window.scrollTo(0,0);
 }
 function alertBox(m){var e=$('subErr');if(!e){e=el('div',null,'err');e.id='subErr';c1Lab.parentNode.insertBefore(e,c1Lab.nextSibling)}e.textContent=m;e.scrollIntoView({behavior:'smooth',block:'center'})}
