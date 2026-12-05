@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Coastal Paradise – Rental Agreement</title><base target="_top">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2b3a;--muted:#5e7182;--blue:#2c5d8f;--band:#dbe6f1;--line:#c9d6e3;--ok:#2e7d4f;--bad:#b3261e;--bg:#f3f6f9;--tag:#ffd65c;--tagb:#d9a400;--bar:#1f2d3d}
+*{box-sizing:border-box}body{margin:0;font:15.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 16px}
+.co{font-family:Georgia,serif;font-style:italic;letter-spacing:.12em;color:var(--blue);font-size:13px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:23px;line-height:1.2;margin:6px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.addr{font-size:13px;color:var(--muted);margin-bottom:8px}
+h2{font-family:Georgia,serif;font-size:17px;color:var(--blue);margin:20px 0 6px}p{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;table-layout:fixed}td,th{overflow-wrap:anywhere}
+th{background:var(--band);color:var(--blue);text-align:left;font-size:12px;letter-spacing:.04em;padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top;white-space:pre-line}td:first-child{font-weight:600;color:var(--blue)}
+tr.tot td{font-weight:700;color:var(--ink);border-top:1.5px solid var(--ink)}
+td input{width:100%;font:inherit;font-size:15px;padding:8px;border:1.5px solid var(--tagb);background:#fff8dc;border-radius:6px;margin:2px 0 6px}
+td input.done{border-color:var(--line);background:#fff}
+td small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:8px;margin:8px 0 4px;min-height:44px;min-width:120px;padding:6px 14px;background:var(--tag);border:1.5px solid var(--tagb);border-radius:6px;font-weight:700;font-size:14px;color:#4a3800;cursor:pointer}
+.tag .lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.tag.done{background:#fff;border:1px dashed var(--line);padding:2px 10px;cursor:default}
+.tag img{height:40px;display:block}.tag.sig img{height:64px}
+.tag.sig{min-width:220px;min-height:64px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:8px;border-radius:8px}.check input{width:24px;height:24px;margin-top:1px;flex:none}
+.req{outline:2px solid var(--tagb);outline-offset:2px}
+.focus{animation:pulse 1.2s ease-out 2}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(44,93,143,.55)}100%{box-shadow:0 0 0 14px rgba(44,93,143,0)}}
+.sigrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.sigrow>div{border:1px solid var(--line);border-radius:8px;padding:10px}
+.sigrow .h{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.sigrow small{display:block;margin-top:4px}.owner-sig{font-family:"Dancing Script",cursive;font-size:24px;color:#0b2a5b;margin:8px 0}
+@media(max-width:520px){.sigrow{grid-template-columns:1fr}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);color:#fff;display:flex;align-items:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar .nav{background:transparent;color:#fff;border:0;font-size:22px;width:44px;height:44px;border-radius:8px;cursor:pointer}
+.bar .prog{flex:1;font-size:13px;color:#c9d6e3;text-align:center}
+.bar .go{background:#ffd65c;color:#2a2000;border:0;font:inherit;font-weight:700;font-size:16px;padding:12px 22px;border-radius:10px;min-width:110px;cursor:pointer}
+.bar .go.fin{background:#2e9e5b;color:#fff}.bar .go:disabled{opacity:.6}
+.consent{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.consent h2{margin:0 0 4px}
+.ovl[hidden]{display:none}.ovl{position:fixed;inset:0;background:rgba(10,20,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media(min-width:600px){.ovl{align-items:center}.sheet{border-radius:16px}}
+.sheet h2{margin:0 0 8px}
+label.f{display:block;font-weight:600;font-size:14px;margin:10px 0 5px}
+.sheet input[type=text]{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px}
+.tabs{display:flex;background:#e9f0f7;border-radius:10px;padding:3px;margin:14px 0 10px}
+.tabs button{flex:1;background:transparent;color:var(--blue);border:0;font:inherit;font-weight:600;padding:10px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--ink)}
+.styles{display:grid;gap:8px}
+.style{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:4px 12px;cursor:pointer;min-height:58px}
+.style.on{border-color:var(--blue);background:#f5f9fd}
+.style span{font-size:30px;line-height:1.2;color:#0b2a5b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pad{position:relative;border:1.5px dashed var(--blue);border-radius:10px;background:#fbfcfe;touch-action:none}
+.pad canvas{display:block;width:100%;aspect-ratio:3/1;border-radius:10px}
+.pad .hint{position:absolute;left:12px;bottom:8px;color:#9aabbb;font-size:13px;pointer-events:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:14px 18px;cursor:pointer}
+.primary{background:var(--blue);color:#fff;width:100%;font-size:17px;margin-top:12px}.primary:disabled{background:#9db4cc}
+.ghost{background:transparent;color:var(--blue);padding:6px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.msg{text-align:center;padding:40px 18px}.msg h2{font-size:24px}.ok h2{color:var(--ok)}
+small{color:var(--muted)}
+</style></head><body><main id="app"></main>
+<script>var API='https://script.google.com/macros/s/AKfycbyd5sCHI6N8jQ80KeWDdz8KoBqZ1W49tgHgNu2rydf_y9pkBTnZ5Ni7TaVryAlosB1jaQ/exec';</script>
+<script>
+(function(){var app=document.getElementById('app');app.innerHTML='<div class="card msg"><h2>Loading your agreement\u2026</h2></div>';
+ var q=location.search.replace(/^\?/,'');
+ function fail(){app.innerHTML='<div class="card msg"><h2>Connection problem</h2><p>We could not load the agreement. Please check your connection and reload this page.</p></div>'}
+ if(!q){app.innerHTML='<div class="card msg"><h2>Coastal Paradise</h2><p>Please open the signing link from your email.</p></div>';return}
+ function load(n){fetch(API+'?api=load&'+q).then(function(r){return r.json()}).then(start,function(){if(n>0)setTimeout(function(){load(n-1)},1500);else fail()})}
+ load(2);
+})();
+function start(DATA){
+var app=document.getElementById('app');
+function el(tag,txt,cls,parent){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e}
+function $(id){return document.getElementById(id)}
+function message(title,text,cls){var b=document.querySelector('.bar');if(b)b.remove();app.innerHTML='';var c=el('div',null,'card msg '+(cls||''),app);el('h2',title,null,c);el('p',text,null,c);window.scrollTo(0,0)}
+if(DATA.error){message('Link unavailable',DATA.error);return}
+var A=DATA.agreement;
+if(DATA.preview){var pv=el('div','PREVIEW \u2013 this is how tenants see the agreement with your current template. Nothing will be saved or emailed.',null,app);pv.style.cssText='background:#fff3cd;border:1px solid #d9a400;color:#4a3800;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;font-weight:600'}
+
+// ---------------- state
+var S={name:A.tenant.name,initials:'',mode:'type',font:null,sigPng:null,iniPng:null,adopted:false,started:false};
+var FIELDS=[]; // ordered required fields: {el, done(), go()}
+function field(node,done,go){FIELDS.push({el:node,done:done,go:go||function(){}});node.classList.add('req')}
+
+// ---------------- consent to electronic records (DocuSign-style start)
+var consent=el('div',null,'consent',app);
+el('h2','Please review and sign',null,consent);
+el('p','Read the agreement below. Tap Start and the yellow tags will guide you through each place that needs your input.',null,consent);
+var cLab=el('label',null,'check',consent);var c2=el('input',null,null,cLab);c2.type='checkbox';c2.id='c2';
+el('span','I agree to use electronic records and signatures. My electronic signature and initials are legally binding, the same as handwritten ones.',null,cLab);
+field(cLab,function(){return c2.checked},function(){c2.focus()});
+
+// ---------------- agreement
+var doc=el('div',null,'doc',app);
+el('div',A.owner.name,'co',doc);el('h1','Short-Term Vacation Rental Agreement',null,doc);el('div',A.owner.address+'  |  Private vacation occupancy','addr',doc);
+function table(t,parent){var tb=el('table',null,null,parent),hr=el('tr',null,null,el('thead',null,null,tb));t.head.forEach(function(h){el('th',h,null,hr)});var body=el('tbody',null,null,tb);
+ t.rows.forEach(function(r,i){var tr=el('tr',null,(t.total&&i===t.rows.length-1)?'tot':null,body);r.forEach(function(c){el('td',c,null,tr)})});return tb}
+function input(td,label,id,type,val,ac){el('small',label,null,td);var i=el('input',null,null,td);i.type=type;i.id=id;i.value=val||'';i.autocomplete=ac;return i}
+var inEm,inPh,inAd;
+function parties(){
+ var tb=el('table',null,null,doc),hr=el('tr',null,null,el('thead',null,null,tb));el('th','OWNER / LANDLORD',null,hr);el('th','PRIMARY RENTER / TENANT',null,hr);
+ var body=el('tbody',null,null,tb);
+ var r1=el('tr',null,null,body);el('td',A.owner.name,null,r1);var t1=el('td',null,null,r1);t1.style.fontWeight='400';t1.style.color='var(--ink)';var nm=el('span',S.name,null,t1);nm.id='pname';
+ var r2=el('tr',null,null,body);el('td','Property: '+A.owner.address,null,r2);var t2=el('td',null,null,r2);inAd=input(t2,'Permanent address','ad','text','','street-address');
+ var r3=el('tr',null,null,body);el('td','Owner email: '+A.owner.email,null,r3);var t3=el('td',null,null,r3);inEm=input(t3,'Email','em','email',A.tenant.email,'email');inPh=input(t3,'Phone','ph','tel',A.tenant.phone,'tel');
+ [[inEm,function(){return /^\S+@\S+\.\S+$/.test(inEm.value.trim())}],[inPh,function(){return inPh.value.replace(/\D/g,'').length>=7}],[inAd,function(){return inAd.value.trim().length>=8}]]
+ .forEach(function(p){var inp=p[0],ok=p[1];field(inp,ok,function(){inp.focus()});inp.addEventListener('input',function(){inp.classList.toggle('done',ok());refresh()});inp.classList.toggle('done',ok())});
+}
+var iniTags=[];
+A.sections.forEach(function(s){el('h2',s.n+'  |  '+s.title,null,doc);s.blocks.forEach(function(b){
+ if(b.p)el('p',b.p,null,doc);else if(b.table)table(b.table,doc);else if(b.parties)parties()});
+ if(s.initial){var t=el('div',null,'tag',doc);el('span','Initial',null,t);el('span','\u270e',null,t);var l=el('span','Required',null,t);l.className='lbl';
+  t.dataset.done='';iniTags.push(t);field(t,function(){return !!t.dataset.done},function(){});t.onclick=function(){applyTag(t,'ini')}}});
+el('h2',(A.sections.length+1)+'  |  Signatures',null,doc);
+var sr=el('div',null,'sigrow',doc);
+var o=el('div',null,null,sr);el('div','OWNER / LANDLORD','h',o);el('div','Printed name: '+A.owner.name,null,o);el('div',A.owner.name,'owner-sig',o);el('small','Countersigns automatically when you sign.',null,o);
+var tn=el('div',null,null,sr);el('div','TENANT / PRIMARY RENTER','h',tn);var pn=el('div','Printed name: '+S.name,null,tn);
+var sigTag=el('div',null,'tag sig',tn);el('span','Sign',null,sigTag);el('span','\u270e',null,sigTag);var sl=el('span','Required',null,sigTag);sl.className='lbl';sigTag.dataset.done='';
+field(sigTag,function(){return !!sigTag.dataset.done});sigTag.onclick=function(){applyTag(sigTag,'sig')};
+el('small','Date signed: '+new Date().toLocaleDateString('en-US'),null,tn);
+var c1Lab=el('label',null,'check',doc);var c1=el('input',null,null,c1Lab);c1.type='checkbox';c1.id='c1';
+el('span','I have read this Agreement and agree to all of its terms, including each section I initialed.',null,c1Lab);
+field(c1Lab,function(){return c1.checked},function(){c1.focus()});
+[c1,c2].forEach(function(c){c.addEventListener('change',refresh)});
+
+// ---------------- adopt signature sheet
+var FONTS=[{name:'Dancing Script',css:'600 {s}px "Dancing Script"'},{name:'Great Vibes',css:'{s}px "Great Vibes"'},{name:'Allura',css:'{s}px "Allura"'}];
+S.font=FONTS[0];
+var ovl=el('div',null,'ovl');ovl.hidden=true;document.body.appendChild(ovl);
+ovl.innerHTML='<div class="sheet"><h2>Adopt your signature</h2><small>Confirm your name and initials, then choose how your signature looks. It will be used everywhere you sign or initial.</small>'+
+'<label class="f" for="a_nm">Full legal name</label><input id="a_nm" type="text" autocomplete="name">'+
+'<label class="f" for="a_in">Initials</label><input id="a_in" type="text" maxlength="4" autocapitalize="characters" style="max-width:140px">'+
+'<div class="tabs"><button type="button" id="tType" class="on">Type</button><button type="button" id="tDraw">Draw</button></div>'+
+'<div id="pType"><div class="styles" id="styles"></div></div>'+
+'<div id="pDraw" hidden><div style="text-align:right"><button class="btn ghost" id="clr" type="button">Clear</button></div><div class="pad"><canvas id="cv"></canvas><span class="hint" id="hint">Draw your signature here</span></div></div>'+
+'<div class="err" id="a_err"></div><button class="btn primary" id="adopt" type="button">Adopt and sign</button>'+
+'<button class="btn ghost" id="a_cancel" type="button" style="width:100%;margin-top:6px">Cancel</button></div>';
+$('a_nm').value=S.name;
+FONTS.forEach(function(f,i){var b=el('div',null,'style'+(i===0?' on':''),$('styles'));var sp=el('span',null,null,b);sp.style.font=f.css.replace('{s}','30');b.onclick=function(){S.font=f;[].forEach.call($('styles').children,function(x){x.classList.remove('on')});b.classList.add('on')};f.span=sp});
+function syncPreview(){var n=$('a_nm').value.trim()||'Your Name';FONTS.forEach(function(f){f.span.textContent=n})}
+$('a_nm').addEventListener('input',syncPreview);syncPreview();
+var cv=$('cv'),ctx=cv.getContext('2d'),strokes=[],cur=null;
+function size(){var r=cv.getBoundingClientRect();if(!r.width)return;var d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
+function paint(c,st){var s=c.canvas.width/600;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.setTransform(s,0,0,s,0,0);c.lineWidth=2.8;c.lineCap='round';c.lineJoin='round';c.strokeStyle='#0b2a5b';
+ st.forEach(function(p){c.beginPath();p.forEach(function(q,j){j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});if(p.length===1)c.lineTo(p[0][0]+.1,p[0][1]);c.stroke()})}
+function draw(){paint(ctx,strokes);$('hint').hidden=strokes.length>0}
+function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*200]}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur=[pt(e)];strokes.push(cur);draw()});
+cv.addEventListener('pointermove',function(e){if(!cur)return;var p=pt(e),l=cur[cur.length-1];if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])>=1.5){cur.push(p);draw()}});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){cur=null})});
+$('clr').onclick=function(){strokes=[];draw()};window.addEventListener('resize',function(){if(!ovl.hidden)size()});
+function setMode(m){S.mode=m;$('tType').className=m==='type'?'on':'';$('tDraw').className=m==='draw'?'on':'';$('pType').hidden=m!=='type';$('pDraw').hidden=m!=='draw';if(m==='draw')size()}
+$('tType').onclick=function(){setMode('type')};$('tDraw').onclick=function(){setMode('draw')};
+function textPng(text,f,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d'),s=Math.round(h*0.62);
+ x.font=f.css.replace('{s}',s);while(x.measureText(text).width>w*0.94&&s>12){s-=2;x.font=f.css.replace('{s}',s)}
+ x.fillStyle='#0b2a5b';x.textBaseline='middle';x.fillText(text,(w-x.measureText(text).width)/2,h*0.55);return c.toDataURL('image/png')}
+function drawnPng(){var c=document.createElement('canvas');c.width=1200;c.height=400;paint(c.getContext('2d'),strokes);return c.toDataURL('image/png')}
+var pendingTag=null;
+function openAdopt(tag){pendingTag=tag;$('a_err').textContent='';ovl.hidden=false;document.body.style.overflow='hidden';if(S.mode==='draw')setTimeout(size,0);setTimeout(function(){$('a_in').value?null:$('a_in').focus()},50)}
+function closeAdopt(){ovl.hidden=true;document.body.style.overflow=''}
+$('a_cancel').onclick=function(){pendingTag=null;closeAdopt()};
+$('adopt').onclick=function(){
+ var nm=$('a_nm').value.trim().replace(/\s+/g,' '),ini=$('a_in').value.trim().toUpperCase(),say=function(m){$('a_err').textContent=m};
+ if(nm.length<3||nm.indexOf(' ')<0)return say('Enter your full legal name (first and last).');
+ if(!ini)return say('Enter your initials.');
+ if(S.mode==='draw'&&strokes.reduce(function(a,s){return a+s.length},0)<8)return say('Draw your signature, or switch to Type.');
+ var f=S.mode==='type'?S.font:FONTS[0];var btn=$('adopt');btn.disabled=true;
+ var ready=(document.fonts&&document.fonts.load)?document.fonts.load(f.css.replace('{s}','60'),nm+ini).catch(function(){}):Promise.resolve();
+ ready.then(function(){
+  S.name=nm;S.initials=ini;S.font=f;S.sigPng=S.mode==='type'?textPng(nm,f,1200,300):drawnPng();S.iniPng=textPng(ini,f,400,200);S.adopted=true;
+  $('pname').textContent=nm;pn.textContent='Printed name: '+nm;
+  btn.disabled=false;closeAdopt();
+  if(pendingTag){stamp(pendingTag,pendingTag===sigTag?'sig':'ini');pendingTag=null}
+  next();
+ });
+};
+function stamp(t,kind){t.innerHTML='';var img=el('img',null,null,t);img.src=kind==='sig'?S.sigPng:S.iniPng;img.alt=kind==='sig'?'Signature':'Initials';t.classList.add('done');t.classList.remove('req');t.dataset.done='1';t.onclick=null;refresh()}
+function applyTag(t,kind){if(t.dataset.done)return;if(!S.adopted)return openAdopt(t);stamp(t,kind);next()}
+
+// ---------------- guided navigation (DocuSign-style bottom bar)
+var bar=el('div',null,'bar');document.body.appendChild(bar);
+var up=el('button','\u25b2','nav',bar);up.setAttribute('aria-label','Previous field');
+var dn=el('button','\u25bc','nav',bar);dn.setAttribute('aria-label','Next field');
+var prog=el('div','','prog',bar);
+var go=el('button','Start','go',bar);
+var idx=-1;
+function remaining(){return FIELDS.filter(function(f){return !f.done()}).length}
+function refresh(){FIELDS.forEach(function(f){f.el.classList.toggle('req',!f.done())});
+ var r=remaining();prog.textContent=r?r+' required field'+(r===1?'':'s')+' left':'All done';
+ if(!S.started){go.textContent='Start';go.className='go'}else if(r){go.textContent='Next';go.className='go'}else{go.textContent='Finish';go.className='go fin'}}
+function show(i){idx=i;var f=FIELDS[i];f.el.scrollIntoView({behavior:'smooth',block:'center'});f.el.classList.remove('focus');void f.el.offsetWidth;f.el.classList.add('focus');setTimeout(function(){f.go()},350)}
+function next(){S.started=true;refresh();var n=FIELDS.length;for(var k=1;k<=n;k++){var j=(idx+k+n)%n;if(!FIELDS[j].done())return show(j)}}
+function prev(){S.started=true;refresh();var n=FIELDS.length;for(var k=1;k<=n;k++){var j=(idx-k+n*2)%n;if(!FIELDS[j].done())return show(j)}}
+up.onclick=prev;dn.onclick=next;
+go.onclick=function(){if(!S.started||remaining())return next();submit()};
+refresh();
+
+// ---------------- submit
+function submit(){
+ if(DATA.preview){message('\u2713 Preview complete','Everything worked. In a real signing, the signed PDF would now be saved and emailed. Nothing was saved or sent.','ok');return}
+ go.disabled=true;go.textContent='Signing\u2026';
+ var payload={id:A.id,token:DATA.token,name:S.name,email:inEm.value.trim(),phone:inPh.value.trim(),address:inAd.value.trim().replace(/\s+/g,' '),
+  initials:S.initials,method:S.mode,font:S.font.name,sigPng:S.sigPng,iniPng:S.iniPng,consent1:c1.checked,consent2:c2.checked,
+  tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),ua:navigator.userAgent};
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(x){return x.json()}).then(function(r){
+   if(r&&r.ok)message('\u2713 Signed','Thank you, '+S.name.split(' ')[0]+'! Your agreement is signed and submitted. The fully signed PDF is on its way to '+r.email+'.','ok');
+   else{go.disabled=false;refresh();alertBox((r&&r.error)||'Something went wrong. Please try again.')}
+ }).catch(function(){go.disabled=false;refresh();alertBox('Connection problem. Please try again.')});
+}
+function alertBox(m){var e=$('subErr');if(!e){e=el('div',null,'err');e.id='subErr';c1Lab.parentNode.insertBefore(e,c1Lab.nextSibling)}e.textContent=m;e.scrollIntoView({behavior:'smooth',block:'center'})}
+}
+</script></body></html>
